@@ -2,6 +2,8 @@
 
 [简体中文](README_CN.md)
 
+**Technical stack** · MATLAB, finite elements, Rayleigh–Ritz analysis
+
 ## Project Overview
 
 Compare analytic, Rayleigh–Ritz and Hermite finite-element predictions for a beam.
@@ -34,9 +36,17 @@ The numerical study covers clamped–free and clamped–clamped conditions. The 
 
 The script computed six modes and produced mode comparison plots. It stopped at an undefined damping variable before the response section completed.
 
+![Computed clamped–free mode shapes](figures/clamped-free-modes.png)
+
+*Computed clamped–free mode shapes*
+
+![Computed clamped–clamped mode shapes](figures/clamped-clamped-modes.png)
+
+*Computed clamped–clamped mode shapes*
+
 ## Repository Structure
 
-This entry contains the English and Chinese technical summaries. The corresponding local evidence package holds the supporting files and replay artifacts where available.
+This public edition includes bilingual technical notes, a system diagram, and reviewed numerical plots. The setup section describes the historical engineering environment and entry points.
 
 ## Installation and Usage
 

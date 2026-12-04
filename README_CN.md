@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+**技术栈** · MATLAB, finite elements, Rayleigh–Ritz analysis
+
 ## 项目简介
 
 对比梁解析解、Rayleigh–Ritz 和 Hermite 有限元预测。
@@ -34,9 +36,17 @@ $$
 
 脚本计算前六阶频率并输出振型对比图，后续响应段因未定义阻尼变量而中断。
 
+![固支–自由计算振型](figures/clamped-free-modes.png)
+
+*固支–自由计算振型*
+
+![两端固支计算振型](figures/clamped-clamped-modes.png)
+
+*两端固支计算振型*
+
 ## 仓库结构
 
-本仓库提供中英文技术说明。原始支撑资料及可用的复现产物收录在配套本地资料包。
+公开版本提供双语技术说明、架构图和已审查的计算曲线。下方运行说明对应历史工程环境与入口。
 
 ## 环境与用法
 
