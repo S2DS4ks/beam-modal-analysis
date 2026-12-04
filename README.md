@@ -2,13 +2,11 @@
 
 [简体中文](README_CN.md)
 
-**Technical stack** · MATLAB, finite elements, Rayleigh–Ritz analysis
-
-## Project Overview
-
 Compare analytic, Rayleigh–Ritz and Hermite finite-element predictions for a beam.
 
-## System Architecture
+**Technical stack** · MATLAB, finite elements, Rayleigh–Ritz analysis
+
+## System architecture
 
 ```mermaid
 flowchart LR
@@ -19,43 +17,30 @@ flowchart LR
     A --> B --> C --> D
 ```
 
+## Boundary conditions and modal frequencies
 
-## Mathematical Modeling
+Analytical Euler–Bernoulli roots give a reference frequency sequence. The Hermite finite-element model and the Rayleigh–Ritz basis give numerical approximations. Mode-shape comparisons require consistent sign, normalization and boundary conditions.
 
 $$
-K\phi=\omega^2 M\phi,\qquad C=\alpha M+\beta K
+\omega_n=\frac{\lambda_n^2}{L^2}\sqrt{\frac{EI}{\rho A}},\quad \cosh(\lambda_n)\cos(\lambda_n)=-1\quad\text{(clamped–free)}
 $$
 
-## Algorithms and Implementation
+## Existing results and validation boundary
 
-The main script assembles beam mass and stiffness, reconstructs mode shapes, normalizes and aligns them, and includes Rayleigh damping, modal response and Newmark examples.
+The historical MATLAB R2024a replay computed six modes and exported mode-shape comparisons. Its later response section stopped at undefined zA. The public numerical reference below covers analytical roots only.
 
-## Experimental or Simulation Results
+![Archived numerical replay · clamped-clamped-modes](figures/clamped-clamped-modes.png)
 
-The numerical study covers clamped–free and clamped–clamped conditions. The archived report and current replay are separate evidence. Mode agreement alone does not validate a physical structure.
+![Archived numerical replay · clamped-free-modes](figures/clamped-free-modes.png)
 
-The script computed six modes and produced mode comparison plots. It stopped at an undefined damping variable before the response section completed.
+## How to run
 
-![Computed clamped–free mode shapes](figures/clamped-free-modes.png)
+**Public reference implementation (this release)**
 
-*Computed clamped–free mode shapes*
+Python 3.8+ standard library. Run `python examples/beam_roots.py` to solve six clamped–free roots. The first root is 1.8751040687. The output frequencies use dimensionless normalization.
 
-![Computed clamped–clamped mode shapes](figures/clamped-clamped-modes.png)
+The reference uses generic parameters or synthetic inputs. The archived results were generated from their respective historical projects.
 
-*Computed clamped–clamped mode shapes*
+## Evidence and provenance
 
-## Repository Structure
-
-This public edition includes bilingual technical notes, a system diagram, and reviewed numerical plots. The setup section describes the historical engineering environment and entry points.
-
-## Installation and Usage
-
-MATLAB. Run structure_dynamics_full.m from a working copy. Historical MAT results belong to the matching response script.
-
-## References and Attribution
-
-structure_dynamics_full.m and the structural-dynamics report. The first simulated clamped–free analytical mode in this replay was 16.4504 Hz.
-
-Course report and script provenance require review. Textbooks and lecture notes remain outside the repository.
-
-Redistribution of source artifacts is subject to their respective owners' permission.
+Sources: beam modal comparison scripts and the structural-dynamics course report.
